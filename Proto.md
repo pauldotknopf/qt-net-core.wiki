@@ -1,3 +1,5 @@
+This page contains some working ideas of what the API will look like.
+
 # Qt
 
 ## Qml
