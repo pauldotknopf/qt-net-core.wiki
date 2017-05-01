@@ -6,6 +6,16 @@ NetCore {
     id: netcore
     base: "Somewhere.InNet.Model, Somewhere.InNet"
 }
+
+function getData() {
+    //Asynchronous
+    netcore.call('Model.TestMethod', [], function(result) {
+        console.log(result)
+    })
+    //Synchronous
+    var result = netcore.call('Model.TestMethod', [])
+    console.log(result)
+}
 ```
 ## C#
 ```c#
