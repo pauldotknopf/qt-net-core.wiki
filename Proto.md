@@ -5,32 +5,18 @@
 NetCore {
     id: netcore
     base: "Somewhere.InNet.Model, Somewhere.InNet"
+    Component.onCompleted {
+        setHandler('TestEvent', function(result) {
+            console.log(result)
+        })
+    }
 }
 
-//Call methods
+// Call methods
 function getData() {
-    //Asynchronous
-    netcore.call('Model.TestMethod', [], function(result) {
+    netcore.call('TestMethod', ["test paramters", 1], function(result) {
         console.log(result)
     })
-    //Synchronous
-    var result = netcore.call('Model.TestMethod', [])
-    console.log(result)
-}
-
-//Get events
-function registerForEvent() {
-    netcore.setHandler('event_name', eventCallback)
-}
-
-//Callback function for the event
-function eventCallback() {
-    console.log('Event occurred')
-}
-
-//Method that triggers the event
-function doSomething() {
-    netcore.call('Model.TestEventMethod', [], function(result) {})
 }
 ```
 ## C#
@@ -44,14 +30,11 @@ namespace Somewhere.InNet
 
         }
 
-        public Task TestMethod()
+        public Task TestMethod(string testParam1, int testParam1)
         {
         }
 
-        public Task TestEventMethod()
-        {
-            NetCore.send('event_name');
-        }
+        public EventHandler<int> TestEvent;
 
         public void Dispose()
         {
