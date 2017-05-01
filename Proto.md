@@ -7,6 +7,7 @@ NetCore {
     base: "Somewhere.InNet.Model, Somewhere.InNet"
 }
 
+//Call methods
 function getData() {
     //Asynchronous
     netcore.call('Model.TestMethod', [], function(result) {
