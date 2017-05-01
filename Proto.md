@@ -22,10 +22,12 @@ function getData() {
 function registerForEvent() {
     netcore.setHandler('event_name', eventCallback)
 }
+
 //Callback function for the event
 function eventCallback() {
     console.log('Event occurred')
 }
+
 //Method that triggers the event
 function doSomething() {
     netcore.call('Model.TestEventMethod', [], function(result) {})
