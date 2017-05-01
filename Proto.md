@@ -1,7 +1,7 @@
 # Qt
 
 ## Qml
-```
+```javascript
 NetCore {
     id: netcore
     base: "Somewhere.InNet.Model, Somewhere.InNet"
